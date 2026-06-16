@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xeno Data Validator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Xeno Data Validator</h1>
+        <p>Upload your transaction CSV file to validate and clean it.</p>
+
+        <div class="upload-box">
+            <input type="file" id="csvFile" accept=".csv" /><br>
+            <button onclick="uploadFile()">Validate File</button>
+            <p class="loading" id="loading">⏳ Validating your file...</p>
+        </div>
+
+        <div class="results" id="results">
+            <div class="stats">
+                <div class="stat-box total">
+                    <h2 id="total">0</h2>
+                    <p>Total Rows</p>
+                </div>
+                <div class="stat-box valid">
+                    <h2 id="valid">0</h2>
+                    <p>Valid Rows</p>
+                </div>
+                <div class="stat-box invalid">
+                    <h2 id="invalid">0</h2>
+                    <p>Invalid Rows</p>
+                </div>
+            </div>
+
+            <div class="errors-list" id="errorsList"></div>
+
+            <button class="download-btn" id="downloadBtn" onclick="downloadFile()">
+                ⬇️ Download Cleaned File
+            </button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
